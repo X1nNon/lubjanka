@@ -70,15 +70,17 @@ const seasons = {
   winter: {cover:['winter','yard','fire'], grid:['snow','hot','deck','winter'],
     info:'Зимой на Лубье можно покататься на коньках. Перед поездкой позвоните в клуб и узнайте, открыт ли каток в выбранный день.'}
 };
-const photoURL = (key, small=false) => 'assets/photos/' + key + (small ? '-sm' : '') + '.webp';
+const photoURL = (key, suffix='') => 'assets/photos/' + key + suffix;
+const heroWidths = {bank:1740,winter:1680,boat:1600,furako:1280,yard:1600,fire:1000};
 const number = n => String(n).padStart(2, '0');
 function setPhoto(btn, key) {
   const img = btn.querySelector('img');
   btn.dataset.photo = key;
   btn.setAttribute('aria-label','Увеличить фото. ' + photos[key]);
   img.alt = photos[key];
-  img.srcset = photoURL(key,true) + ' 800w, ' + photoURL(key) + ' 1500w';
-  img.src = photoURL(key);
+  const path = photoURL(key);
+  btn.querySelector('source').srcset = path + '-xs.avif 480w, ' + path + '-sm.avif 800w';
+  img.src = path + '-sm.webp';
 }
 let season = 'summer', frame = 0, version = 0;
 async function showFrame(index) {
@@ -93,8 +95,12 @@ async function showFrame(index) {
   $('#frameText').textContent = photos[key];
   if (old.dataset.key === key) return;
   next.dataset.key = key;
-  next.srcset = photoURL(key,true) + ' 800w, ' + photoURL(key) + ' 1920w';
-  next.src = photoURL(key);
+  const path = photoURL(key);
+  const [portrait, full] = next.parentElement.querySelectorAll('source');
+  portrait.srcset = path + '-portrait.avif';
+  full.srcset = path + '-sm.avif 800w, ' + path + '.avif ' + heroWidths[key] + 'w';
+  next.srcset = path + '-sm.webp 800w, ' + path + '.webp ' + heroWidths[key] + 'w';
+  next.src = path + '.webp';
   try { await next.decode(); } catch { return; }
   if (version !== v) return;
   old.alt = '';
@@ -119,7 +125,8 @@ function view(i) {
   position = (i + images.length) % images.length;
   const key = images[position];
   $('#large').alt = $('#caption').textContent = photos[key];
-  $('#large').src = photoURL(key);
+  $('.canvas source').srcset = photoURL(key,'.avif');
+  $('#large').src = photoURL(key,'.webp');
   $('#photoNo').textContent = number(position + 1) + ' / ' + images.length;
 }
 function openPhoto(key) {
@@ -150,11 +157,6 @@ function swipe(box, handler) {
 swipe($('.canvas'), step => view(position+step));
 swipe($('#home'), step => showFrame(frame+step));
 
-$$('.places details').forEach(item => item.ontoggle = () => {
-  if (!item.open) return;
-  $$('.places details').forEach(other => {if (item !== other) other.open = false;});
-  setPhoto($('.house-img .photo'),item.dataset.key);
-});
 const quotes = $$('.quotes figure');
 let author = 0;
 function showQuote(step) {
@@ -180,16 +182,11 @@ $$('[data-rate]').forEach(el => {
 const bathNames = {standard:'Стандарт',comfort:'Повышенный комфорт'};
 const waterNames = {none:'Без купели',cold:'Холодная купель',hot:'Горячая купель',herbs:'Купель с добавками'};
 const state = {people:4, hours:3};
-let copyText, resetTimer;
-function resetCopy() {
-  clearTimeout(resetTimer);
-  $('#copy span').textContent = 'Скопировать расчёт';
-  $('#copy use').setAttribute('href','assets/icons.svg#i-copy-simple');
-  $('#copyStatus').textContent = '';
-  $('#manual').hidden = true;
-}
+let draft = '';
 function render() {
-  resetCopy();
+  $('#manual').hidden = true;
+  $('#vkHint').hidden = false;
+  $('#message').value = '';
   const bath = $('input[name=bath]:checked').value;
   const water = $('input[name=water]:checked').value;
   const rate = rates[bath];
@@ -228,10 +225,11 @@ function render() {
   }));
   $('#sum').textContent = $('#quickSum').textContent = money(result.total);
   $('#share').textContent = (result.total % people ? '≈ ' : '') + money(result.share);
-  copyText = 'Здравствуйте! Хотим узнать, когда свободна баня "' + bathNames[bath] +
-    '".\nГостей: ' + people + '. Время: ' + duration + '. ' + waterNames[water] +
-    '.\nПо расчёту на сайте получилось ' + money(result.total) +
-    ' за компанию. Подскажите, пожалуйста, свободное время и итоговую стоимость.';
+  const group = ['', 'одного гостя', 'двоих', 'троих', 'четверых', 'пятерых', 'шестерых'][people];
+  const pool = {none:'Без купели',cold:'С холодной купелью',hot:'С горячей купелью',herbs:'За баню и купель с добавками'};
+  draft = 'Здравствуйте! Подскажите, когда можно снять баню "' + bathNames[bath] +
+    '" на ' + duration + ' для ' + group + '?\n' + pool[water] +
+    ' на сайте получилось ' + money(result.total) + '. Цена верная?';
 }
 $$('[data-step]').forEach(btn => btn.onclick = () => {
   state[btn.dataset.step] += Number(btn.value);
@@ -242,21 +240,26 @@ $$('[data-bath]').forEach(el => el.onclick = () => {
   $('input[name=bath][value=' + el.dataset.bath + ']').checked = true;
   render();
 });
-$('#copy').onclick = async () => {
-  const message = copyText;
-  resetCopy();
+// vk.me opens the club dialog but doesn't forward the draft. Finish the write
+// while this page has focus. A same-tab navigation avoids pop-up blocking.
+$('#toVK').onclick = async () => {
+  const button = $('#toVK');
+  const message = draft;
+  button.disabled = true;
   try {
     await navigator.clipboard.writeText(message);
-    if (message !== copyText) return;
-    $('#copy span').textContent = 'Расчёт скопирован';
-    $('#copy use').setAttribute('href','assets/icons.svg#i-check');
-    $('#copyStatus').textContent = 'Текст скопирован. Вставьте его в сообщение клубу.';
-    resetTimer = setTimeout(resetCopy, 4000);
   } catch {
+    if (draft !== message) return;
+    $('#message').value = message;
     $('#manual').hidden = false;
-    $('#message').value = copyText;
+    $('#vkHint').hidden = true;
+    $('#message').focus();
     $('#message').select();
+    return;
+  } finally {
+    button.disabled = false;
   }
+  if (draft === message) window.location.assign($('#manual a').href);
 };
 render();
 window.addEventListener('pageshow',render);

@@ -9,11 +9,13 @@
   <title>ЛубЪянка | Бани и гриль-домики во Всеволожске</title>
   <meta name="description" content="Загородный клуб на берегу Лубьи. Выберите баню с купелью, гриль-домик или беседку во Всеволожске и рассчитайте стоимость отдыха.">
   <link rel="icon" href="assets/mark.png">
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px) and (max-aspect-ratio: 7/10)" href="assets/photos/bank-portrait.avif" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/photos/bank-sm.avif 800w, assets/photos/bank.avif 1740w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" href="assets/fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <script>try {document.documentElement.dataset.theme=localStorage.getItem('lub-theme') || ''} catch {}</script>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=3">
   <script defer src="rates.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#prices">Перейти к расчёту</a>
@@ -39,8 +41,16 @@
   <section id="home" aria-labelledby="name">
     <span class="head-anchor" style="position:absolute;top:0;height:88px;width:1px" aria-hidden="true"></span>
     <div class="landscape">
-      <img src="assets/photos/bank.webp" srcset="assets/photos/bank-sm.webp 800w, assets/photos/bank.webp 1920w" sizes="100vw" fetchpriority="high" class="show" data-key="bank" alt="Гриль-домик среди берёз на берегу Лубьи">
-      <img alt="">
+      <picture>
+        <source type="image/avif" media="(max-width: 760px) and (max-aspect-ratio: 7/10)" srcset="assets/photos/bank-portrait.avif">
+        <source type="image/avif" srcset="assets/photos/bank-sm.avif 800w, assets/photos/bank.avif 1740w" sizes="100vw">
+        <img src="assets/photos/bank.webp" srcset="assets/photos/bank-sm.webp 800w, assets/photos/bank.webp 1740w" sizes="100vw" fetchpriority="high" class="show" data-key="bank" alt="Гриль-домик среди берёз на берегу Лубьи">
+      </picture>
+      <picture>
+        <source type="image/avif" media="(max-width: 760px) and (max-aspect-ratio: 7/10)">
+        <source type="image/avif" sizes="100vw">
+        <img alt="" sizes="100vw">
+      </picture>
     </div>
     <div class="wrap cover">
       <div class="opening">
@@ -67,14 +77,20 @@
     <h2 id="bathTitle">Бани и купели</h2>
     <div class="pair">
       <article>
-        <button type="button" class="photo" data-photo="standard" aria-label="Увеличить фото. Деревянная баня-бочка под снегом"><img loading="lazy" decoding="async" src="assets/photos/standard.webp" srcset="assets/photos/standard-sm.webp 800w, assets/photos/standard.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Деревянная баня-бочка под снегом"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
+        <button type="button" class="photo" data-photo="standard" aria-label="Увеличить фото. Деревянная баня-бочка под снегом"><picture>
+          <source type="image/avif" srcset="assets/photos/standard-xs.avif 480w, assets/photos/standard-sm.avif 800w" sizes="(max-width: 760px) 90vw, 44vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/standard-sm.webp" alt="Деревянная баня-бочка под снегом">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
         <div class="bath-heading"><h3>Стандарт</h3><span data-rate="standard.base"></span></div>
         <p class="facts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"></use></svg> До 4 гостей <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-car"></use></svg> 1 парковочное место</span></p>
         <p>В цену входят два часа на двоих. За третьего и четвёртого гостя доплата по <span data-rate="standard.guest"></span> за весь сеанс.</p>
         <a href="#prices" class="link" data-bath="standard">Рассчитать стандарт <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-down-right"></use></svg></a>
       </article>
       <article>
-        <button type="button" class="photo" data-photo="comfort" aria-label="Увеличить фото. Синяя баня с настилом у входа"><img loading="lazy" decoding="async" src="assets/photos/comfort.webp" srcset="assets/photos/comfort-sm.webp 800w, assets/photos/comfort.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Синяя баня с настилом у входа"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
+        <button type="button" class="photo" data-photo="comfort" aria-label="Увеличить фото. Синяя баня с настилом у входа"><picture>
+          <source type="image/avif" srcset="assets/photos/comfort-xs.avif 480w, assets/photos/comfort-sm.avif 800w" sizes="(max-width: 760px) 90vw, 44vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/comfort-sm.webp" alt="Синяя баня с настилом у входа">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
         <div class="bath-heading"><h3>Повышенный комфорт</h3><span data-rate="comfort.base"></span></div>
         <p class="facts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"></use></svg> До 6 гостей <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-car"></use></svg> 2 парковочных места</span></p>
         <p>Два часа на двоих входят в стоимость. За каждого следующего гостя доплата <span data-rate="comfort.guest"></span> за весь сеанс.</p>
@@ -83,7 +99,10 @@
     </div>
     <p class="extra"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"></use></svg> <span>В обеих банях каждый час после первых двух стоит <span data-rate="hour"></span>. Продлить сеанс можно, если после вас нет другой брони.</span></p>
     <div id="furako" class="soak">
-      <button type="button" class="photo" data-photo="furako" aria-label="Увеличить фото. Купель фурако на открытой террасе у реки"><img loading="lazy" decoding="async" src="assets/photos/furako.webp" srcset="assets/photos/furako-sm.webp 800w, assets/photos/furako.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Купель фурако на открытой террасе у реки"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
+      <button type="button" class="photo" data-photo="furako" aria-label="Увеличить фото. Купель фурако на открытой террасе у реки"><picture>
+          <source type="image/avif" srcset="assets/photos/furako-xs.avif 480w, assets/photos/furako-sm.avif 800w" sizes="(max-width: 760px) 90vw, 44vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/furako-sm.webp" alt="Купель фурако на открытой террасе у реки">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
       <div>
         <h3>Купель фурако</h3>
         <p>Из парной можно выйти на воздух и опуститься в деревянную купель. Для каждой компании воду набирают заново из родника.</p>
@@ -131,35 +150,41 @@
           <div>На человека <span id="share"></span></div>
         </div>
         <p class="note">Расчёт предварительный. Время, доступность купели и итоговую стоимость подтвердит администратор.</p>
-        <button id="copy" class="btn primary"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-copy-simple"></use></svg> <span>Скопировать расчёт</span></button>
-        <span class="sr" id="copyStatus" role="status"></span>
-        <div id="manual" hidden><label for="message">Скопируйте текст вручную</label><textarea id="message" rows="5" readonly></textarea></div>
-        <a class="link vk" href="https://vk.me/vsev_lubjanka" target="_blank" rel="noopener">Уточнить время во ВКонтакте <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+        <button type="button" class="btn primary" id="toVK" aria-describedby="vkHint">Рассчитать стоимость <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></button>
+        <p id="vkHint" class="note">Скопируем расчёт и откроем ВК. Вставьте текст в диалог с клубом и отправьте.</p>
+        <div id="manual" hidden>
+          <label for="message">Браузер не смог скопировать расчёт. Скопируйте текст вручную и вставьте в диалог с клубом.</label>
+          <textarea id="message" rows="6" readonly></textarea>
+          <a class="link vk" href="https://vk.me/vsev_lubjanka" target="_blank" rel="noopener">Открыть ВК <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+        </div>
       </div>
     </div>
   </section>
   <section id="houses" class="wrap space" aria-labelledby="houseTitle">
     <h2 id="houseTitle">Гриль-домики и беседки</h2>
     <div class="places">
-      <div class="house-img"><button type="button" class="photo" data-photo="fire" aria-label="Увеличить фото. Огонь в центре гриль-домика"><img loading="lazy" decoding="async" src="assets/photos/fire.webp" srcset="assets/photos/fire-sm.webp 800w, assets/photos/fire.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Огонь в центре гриль-домика"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button></div>
+      <figure class="house-img"><button type="button" class="photo" data-photo="fire" aria-label="Увеличить фото. Огонь в центре гриль-домика"><picture>
+          <source type="image/avif" srcset="assets/photos/fire-xs.avif 480w, assets/photos/fire-sm.avif 800w" sizes="(max-width: 760px) 90vw, 44vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/fire-sm.webp" alt="Огонь в центре гриль-домика">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button><figcaption>Очаг в гриль-домике клуба</figcaption></figure>
       <div class="house-list">
         <p>Домики и беседки сдаются на день. Если вас больше, чем указано в тарифе, уточните у администратора, все ли поместятся.</p>
-        <details open data-key="fire"><summary>Малый гриль-домик <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
+        <details open name="houses"><summary>Малый гриль-домик <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
           <p class="rent">До 6 гостей <strong data-rate="small.base"></strong></p>
           <p>Дрова, шампуры и решётка для жарки уже на месте. Для вашей машины предусмотрено одно место.</p>
           <p class="note">Свыше 6 гостей доплата по <span data-rate="small.guest"></span> с человека.</p>
         </details>
-        <details data-key="winter"><summary>Большой гриль-домик <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
+        <details name="houses"><summary>Большой гриль-домик <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
           <p class="rent">До 14 гостей <strong data-rate="large.base"></strong></p>
           <p>В аренду входят берёзовые дрова, решётка, шампуры и парковка для двух машин. Внутри есть свет и розетки.</p>
           <p class="note">Свыше 14 гостей доплата по <span data-rate="large.guest"></span> с человека.</p>
         </details>
-        <details data-key="table"><summary>Тёплая беседка с кухней <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
+        <details name="houses"><summary>Тёплая беседка с кухней <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
           <p class="rent">До 17 гостей <strong data-rate="kitchen.base"></strong></p>
           <p>На кухне есть холодильник, чайник, посуда и бокалы. В цену входят три места на парковке, дрова, шампуры и решётка.</p>
           <p class="note">Свыше 17 гостей доплата по <span data-rate="kitchen.guest"></span> с человека.</p>
         </details>
-        <details data-key="paddle"><summary>Открытая беседка у воды <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
+        <details name="houses"><summary>Открытая беседка у воды <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></summary>
           <p class="rent">До 4 гостей <strong data-rate="open.base"></strong></p>
           <p>У беседки есть свой мангал. Можно провести день на берегу и приготовить обед на углях.</p>
           <p class="note">Свыше 4 гостей доплата по <span data-rate="open.guest"></span> с человека.</p>
@@ -180,10 +205,22 @@
       </div>
     </div>
     <div class="mosaic">
-      <button type="button" class="photo" data-photo="boat" aria-label="Увеличить фото. Лодка на реке Лубье"><img loading="lazy" decoding="async" src="assets/photos/boat.webp" srcset="assets/photos/boat-sm.webp 800w, assets/photos/boat.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Лодка на реке Лубье"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
-      <button type="button" class="photo" data-photo="kayaks" aria-label="Увеличить фото. Каяки у берега"><img loading="lazy" decoding="async" src="assets/photos/kayaks.webp" srcset="assets/photos/kayaks-sm.webp 800w, assets/photos/kayaks.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Каяки у берега"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
-      <button type="button" class="photo" data-photo="bend" aria-label="Увеличить фото. Излучина реки с высоты"><img loading="lazy" decoding="async" src="assets/photos/bend.webp" srcset="assets/photos/bend-sm.webp 800w, assets/photos/bend.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Излучина реки с высоты"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
-      <button type="button" class="photo" data-photo="river" aria-label="Увеличить фото. Осенняя река у клуба"><img loading="lazy" decoding="async" src="assets/photos/river.webp" srcset="assets/photos/river-sm.webp 800w, assets/photos/river.webp 1500w" sizes="(max-width: 760px) 96vw, 48vw" alt="Осенняя река у клуба"><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
+      <button type="button" class="photo" data-photo="boat" aria-label="Увеличить фото. Лодка на реке Лубье"><picture>
+          <source type="image/avif" srcset="assets/photos/boat-xs.avif 480w, assets/photos/boat-sm.avif 800w" sizes="(max-width: 760px) 90vw, 44vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/boat-sm.webp" alt="Лодка на реке Лубье">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
+      <button type="button" class="photo" data-photo="kayaks" aria-label="Увеличить фото. Каяки у берега"><picture>
+          <source type="image/avif" srcset="assets/photos/kayaks-xs.avif 480w, assets/photos/kayaks-sm.avif 800w" sizes="(max-width: 760px) 44vw, 21vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/kayaks-sm.webp" alt="Каяки у берега">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
+      <button type="button" class="photo" data-photo="bend" aria-label="Увеличить фото. Излучина реки с высоты"><picture>
+          <source type="image/avif" srcset="assets/photos/bend-xs.avif 480w, assets/photos/bend-sm.avif 800w" sizes="(max-width: 760px) 44vw, 25vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/bend-sm.webp" alt="Излучина реки с высоты">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
+      <button type="button" class="photo" data-photo="river" aria-label="Увеличить фото. Осенняя река у клуба"><picture>
+          <source type="image/avif" srcset="assets/photos/river-xs.avif 480w, assets/photos/river-sm.avif 800w" sizes="(max-width: 760px) 90vw, 44vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/river-sm.webp" alt="Осенняя река у клуба">
+        </picture><svg class="icon zoom" aria-hidden="true"><use href="assets/icons.svg#i-arrows-out-simple"></use></svg></button>
     </div>
     <button class="link" id="gallery"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-images-square"></use></svg> Смотреть все фото</button>
   </section>
@@ -223,7 +260,10 @@
   </section>
   <section id="contacts" class="wrap contacts" aria-labelledby="contactsHeading">
     <div class="map" id="map">
-      <img src="assets/photos/bend.webp" alt="Вид на территорию клуба и реку с воздуха" loading="lazy">
+      <picture>
+          <source type="image/avif" srcset="assets/photos/bend-xs.avif 480w, assets/photos/bend-sm.avif 800w" sizes="(max-width: 760px) 90vw, 46vw">
+          <img loading="lazy" decoding="async" fetchpriority="low" src="assets/photos/bend-sm.webp" alt="Вид на территорию клуба и реку с воздуха">
+        </picture>
       <button class="btn" id="openMap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-map-trifold"></use></svg> Показать карту</button>
     </div>
     <div class="location">
@@ -245,7 +285,7 @@
 </footer>
 <dialog id="viewer" aria-label="Фотогалерея">
   <div class="viewer-tools"><span id="photoNo"></span><button aria-label="Закрыть галерею" class="round" id="close" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x"></use></svg></button></div>
-  <div class="canvas"><img id="large" alt=""></div>
+  <div class="canvas"><picture><source type="image/avif"><img id="large" alt=""></picture></div>
   <div class="viewer-bottom">
     <button class="round" data-view="-1" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-left"></use></svg></button>
     <p id="caption" aria-live="polite"></p>
