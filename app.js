@@ -68,7 +68,7 @@ const seasons = {
   summer: {cover:['bank','boat','furako'], grid:['boat','kayaks','bend','river'],
     info:'Летом здесь ходят по реке на лодках и каяках. Если хотите выйти на воду, заранее уточните, работает ли прокат.'},
   winter: {cover:['winter','yard','fire'], grid:['snow','hot','deck','winter'],
-    info:'Зимой на Лубье можно покататься на коньках. Перед поездкой позвоните в клуб и узнайте, открыт ли он в выбранный день.'}
+    info:'Зимой на Лубье можно покататься на коньках. Перед поездкой позвоните в клуб и узнайте, открыт ли каток в выбранный день.'}
 };
 const photoURL = (key, small=false) => 'assets/photos/' + key + (small ? '-sm' : '') + '.webp';
 const number = n => String(n).padStart(2, '0');
