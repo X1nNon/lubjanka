@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/site.css
+!/app.js
+!/rates.js
+!/assets/
+!/assets/**
+/assets/fonts/forum-*
